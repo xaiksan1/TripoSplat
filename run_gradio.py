@@ -21,7 +21,7 @@ PIPE = TripoSplatPipeline(
     dinov3_path            = "ckpts/clip_vision/dino_v3_vit_h.safetensors",
     flux2_vae_encoder_path = "ckpts/vae/flux2-vae.safetensors",
     rmbg_path              = "ckpts/background_removal/birefnet.safetensors",
-    device                 = "cuda",
+    device                 = "cuda" if torch.cuda.is_available() else "cpu",
 )
 
 OUT_ROOT     = Path("gradio_outputs").resolve()
